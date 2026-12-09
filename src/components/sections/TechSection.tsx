@@ -1,67 +1,12 @@
-import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { IdeWindow, IdeCursor } from "@/components/ui/ide-window";
-import { Cpu } from "lucide-react";
-
-const categories = [
-  { label: "Linguagens", techs: ["Java", "JavaScript"] },
-  { label: "Frameworks", techs: ["Spring", "React", "Tailwind CSS"] },
-  { label: "Banco de Dados", techs: ["MySQL"] },
-  { label: "Ferramentas", techs: ["Git"] },
-];
-
-const TechSection = () => {
-  const [activeTab, setActiveTab] = useState(0);
-
-  return (
-    <section id="tecnologias" className="section-padding">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-8 animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            <span className="text-gradient">Tecnologias</span>
-            <IdeCursor />
-          </h2>
-        </div>
-
-        <IdeWindow
-          title="propriedades-do-sistema.exe"
-          icon={<Cpu className="w-4 h-4" />}
-          className="animate-fade-in"
-        >
-          {/* Retro tab bar */}
-          <div className="flex border-b border-border">
-            {categories.map((cat, idx) => (
-              <button
-                key={cat.label}
-                onClick={() => setActiveTab(idx)}
-                className={`retro-tab px-3 py-1.5 font-mono text-xs transition-smooth ${
-                  activeTab === idx ? "retro-tab-active" : ""
-                }`}
-                data-no-retro
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Tab content */}
-          <div className="p-4 min-h-[100px]">
-            <div className="flex flex-wrap gap-3">
-              {categories[activeTab].techs.map((tech) => (
-                <Badge
-                  key={tech}
-                  variant="secondary"
-                  className="text-sm px-4 py-2 font-mono dark:bg-secondary dark:text-dracula-green"
-                >
-                  {tech}
-                </Badge>
-              ))}
-            </div>
-          </div>
-        </IdeWindow>
-      </div>
-    </section>
-  );
-};
-
+import { Code2, PanelsTopLeft, Database, Wrench, Sparkles } from 'lucide-react';
+import SectionHeading from '@/components/SectionHeading';
+import { skillCategories } from '@/lib/portfolio';
+const icons = [Code2, PanelsTopLeft, Database, Wrench];
+const TechSection = () => <section id="tecnologias" className="section-padding border-y border-border bg-muted">
+  <div className="page-container">
+    <SectionHeading number="02" label="Habilidades e tecnologias" title="Minha base em desenvolvimento." description="Conhecimentos aplicados em projetos e estudos, com espaço para continuar evoluindo." />
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{skillCategories.map((category,index)=>{const Icon = icons[index] ?? Code2; return <article key={category.title} className="rounded-lg border border-border bg-card p-6"><Icon className="mb-5 h-5 w-5 text-primary" /><h3 className="mb-4 font-semibold">{category.title}</h3><div className="flex flex-wrap gap-2">{category.skills.map(skill=><span key={skill} className="tech-tag">{skill}</span>)}</div>{category.learning.length>0 && <div className="mt-5"><p className="mb-2 text-xs text-muted-foreground">{category.title==='Linguagens'?'Em aprendizado':'Conhecimentos em desenvolvimento'}</p><div className="flex flex-wrap gap-2">{category.learning.map(skill=><span key={skill} className="tech-tag border-dashed">{skill}</span>)}</div></div>}</article>})}</div>
+    <div className="mt-8 flex flex-col gap-4 border-t border-border pt-7 sm:flex-row sm:items-center"><div className="flex shrink-0 items-center gap-2 text-sm font-semibold"><Sparkles className="h-4 w-4 text-primary" /> Áreas de interesse</div><div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">{['Inteligência Artificial','Automação','Análise de Dados','Desenvolvimento Back-end'].map(area=><span key={area}>{area}</span>)}</div></div>
+  </div>
+</section>;
 export default TechSection;

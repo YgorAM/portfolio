@@ -1,34 +1,13 @@
-import { FileText } from "lucide-react";
-import { IdeWindow, IdeCursor } from "@/components/ui/ide-window";
-
-const AboutSection = () => {
-  return (
-    <section id="sobre" className="section-padding">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-8 animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Sobre <span className="text-gradient">Mim</span>
-            <IdeCursor />
-          </h2>
-        </div>
-
-        <IdeWindow
-          title="ABOUT.txt"
-          icon={<FileText className="w-4 h-4" />}
-          showLineNumbers
-          lineCount={4}
-          className="animate-fade-in"
-        >
-          <pre className="text-muted-foreground font-mono text-sm leading-[1.6rem] whitespace-pre-wrap">
-{`Sou Ygor Amaral, estudante de Sistemas de Informação na Faculdade São Judas.
-Tenho interesse em desenvolvimento de software e criação de projetos práticos.
-Busco aprender novas tecnologias e contribuir em ambientes colaborativos.
-Focado em construir soluções reais com código limpo e eficiente.`}
-          </pre>
-        </IdeWindow>
-      </div>
-    </section>
-  );
-};
-
+import { GraduationCap, Target, Briefcase } from 'lucide-react';
+import SectionHeading from '@/components/SectionHeading';
+const AboutSection = () => <section id="sobre" className="section-padding">
+  <div className="page-container grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+    <SectionHeading number="01" label="Sobre mim" title="Aprendizado contínuo. Soluções práticas." />
+    <div className="space-y-7 text-muted-foreground">
+      <p className="text-lg leading-8">Sou estudante de <strong className="font-semibold text-foreground">Sistemas de Informação na Universidade São Judas Tadeu</strong>. Tenho interesse em desenvolvimento de software, resolução de problemas e em transformar o aprendizado em projetos práticos.</p>
+      <p className="leading-7">Minha experiência profissional anterior é na área de logística. Essa trajetória contribuiu para desenvolver organização, análise de informações, acompanhamento de processos e atenção aos detalhes — competências que levo para minha formação em tecnologia.</p>
+      <div className="grid gap-4 border-t border-border pt-6 sm:grid-cols-3">{[{icon:GraduationCap,text:'Formação em tecnologia'},{icon:Target,text:'Resolução de problemas'},{icon:Briefcase,text:'Experiência em logística'}].map(item=><div key={item.text} className="flex items-start gap-2.5 text-sm leading-6"><item.icon className="mt-1 h-4 w-4 shrink-0 text-primary" /><span>{item.text}</span></div>)}</div>
+    </div>
+  </div>
+</section>;
 export default AboutSection;

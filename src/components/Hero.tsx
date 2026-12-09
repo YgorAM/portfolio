@@ -1,64 +1,23 @@
-import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Mail } from "lucide-react";
-import { IdeCursor } from "@/components/ui/ide-window";
+import { Button } from '@/components/ui/button';
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Code2 } from 'lucide-react';
 
-const Hero = () => {
-  return (
-    <section id="inicio" className="min-h-screen flex items-center justify-center section-padding pt-20 md:pt-16 pb-16 md:pb-4 bg-gradient-to-br from-background to-muted">
-      <div className="max-w-4xl mx-auto text-center">
-        <div className="animate-fade-in">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            <span className="text-gradient">Ygor Amaral</span>
-            <IdeCursor />
-          </h1>
-
-          <h2 className="text-xl md:text-2xl text-muted-foreground mb-4 font-mono">
-            Desenvolvedor de Software | Estudante de Sistemas de Informação
-          </h2>
-
-          <p className="text-muted-foreground mb-8 font-mono text-sm max-w-2xl mx-auto">
-            Focado em desenvolvimento de software, aplicações web e construção de sistemas práticos.
-          </p>
-
-          <div className="flex gap-4 justify-center flex-wrap">
-            <Button asChild variant="default" size="lg" className="shadow-elegant">
-              <a
-                href="https://github.com/YgorAM"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2"
-              >
-                <Github className="w-5 h-5" />
-                GitHub
-              </a>
-            </Button>
-
-            <Button asChild variant="outline" size="lg" className="shadow-elegant">
-              <a
-                href="https://www.linkedin.com/in/ygor-amaral30"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2"
-              >
-                <Linkedin className="w-5 h-5" />
-                LinkedIn
-              </a>
-            </Button>
-
-            <Button asChild variant="outline" size="lg" className="shadow-elegant">
-              <a
-                href="#contato"
-                className="flex items-center gap-2"
-              >
-                <Mail className="w-5 h-5" />
-                Contato
-              </a>
-            </Button>
-          </div>
-        </div>
+const Hero = () => (
+  <section id="inicio" className="relative border-b border-border pt-36 pb-12 sm:pt-44 sm:pb-14">
+    <div className="page-container">
+      <div className="mb-9 flex items-center gap-2 text-sm font-medium text-primary"><Code2 className="h-4 w-4" /> Desenvolvimento de software</div>
+      <h1 className="text-5xl font-semibold leading-tight sm:text-7xl lg:text-8xl">Ygor Amaral<span className="text-primary">.</span></h1>
+      <h2 className="mt-5 text-xl font-medium leading-relaxed sm:text-2xl">Desenvolvedor em formação <span className="text-border">|</span> Sistemas de Informação</h2>
+      <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">Estudante de Sistemas de Informação, interessado em desenvolvimento de software e na criação de soluções utilizando tecnologia. Estou constantemente aprimorando meus conhecimentos em programação, bancos de dados, automação e inteligência artificial.</p>
+      <div className="mt-9 flex flex-wrap gap-3">
+        <Button asChild size="lg"><a href="#projetos">Conhecer projetos <ArrowDown /></a></Button>
+        <Button asChild variant="outline" size="lg"><a href="https://github.com/YgorAM" target="_blank" rel="noopener noreferrer"><Github /> GitHub <ArrowUpRight /></a></Button>
+        <Button asChild variant="outline" size="lg"><a href="https://www.linkedin.com/in/ygor-amaral30" target="_blank" rel="noopener noreferrer"><Linkedin /> LinkedIn <ArrowUpRight /></a></Button>
       </div>
-    </section>
-  );
-};
-
+      <div className="mt-14 flex flex-col justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:mt-16 sm:flex-row">
+        <span>Sistemas de Informação · Universidade São Judas Tadeu</span>
+        <a href="#contato" className="flex items-center gap-2 font-medium text-primary">Em busca de uma oportunidade de estágio <ArrowUpRight className="h-3.5 w-3.5" /></a>
+      </div>
+    </div>
+  </section>
+);
 export default Hero;

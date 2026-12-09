@@ -1,76 +1,10 @@
-import { Badge } from "@/components/ui/badge";
-import { Briefcase, Calendar } from "lucide-react";
-import { IdeWindow, IdeCursor } from "@/components/ui/ide-window";
-
-const ExperienceSection = () => {
-  const experiences = [
-    {
-      title: "Auxiliar de Logística Pleno",
-      company: "Venkuri Produtos Médicos",
-      period: "mai/2024 – abr/2025",
-      type: "Recente",
-      description: "Responsável por operações logísticas e gerenciamento de produtos médicos."
-    },
-    {
-      title: "Aprendiz em Logística",
-      company: "Zenatur Transportes",
-      period: "ago/2022 – jun/2023",
-      type: "Anterior",
-      description: "Desenvolvimento de habilidades em logística e transportes durante programa de aprendizagem."
-    }
-  ];
-
-  return (
-    <section id="experiencia" className="section-padding bg-muted/30">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12 animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Experiência <span className="text-gradient">Profissional</span>
-            <IdeCursor />
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Minha trajetória profissional e as experiências que moldaram meu perfil
-          </p>
-        </div>
-
-        <div className="space-y-6">
-          {experiences.map((exp, index) => (
-            <IdeWindow
-              key={index}
-              title={`${exp.company.toLowerCase().replace(/\s+/g, '-')}.log`}
-              icon={<Briefcase className="w-3 h-3" />}
-              showLineNumbers
-              lineCount={4}
-              className="animate-fade-in"
-              style={{ animationDelay: `${index * 0.2}s` }}
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between mb-3">
-                <div>
-                  <h3 className="text-xl font-semibold font-mono">{exp.title}</h3>
-                  <p className="text-lg text-primary font-medium font-mono">{exp.company}</p>
-                </div>
-                <div className="flex items-center gap-2 mt-2 md:mt-0">
-                  <Badge
-                    variant={exp.type === "Recente" ? "default" : "secondary"}
-                    className="font-mono text-xs"
-                  >
-                    {exp.type}
-                  </Badge>
-                  <div className="flex items-center text-muted-foreground font-mono text-xs">
-                    <Calendar className="w-3 h-3 mr-1" />
-                    <span>{exp.period}</span>
-                  </div>
-                </div>
-              </div>
-              <p className="text-muted-foreground leading-relaxed font-mono text-sm">
-                {exp.description}
-              </p>
-            </IdeWindow>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
+import { Briefcase, ArrowUpRight } from 'lucide-react';
+import SectionHeading from '@/components/SectionHeading';
+import { experiences } from '@/lib/portfolio';
+const ExperienceSection = () => <section id="experiencia" className="section-padding border-y border-border bg-muted">
+  <div className="page-container grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+    <div><SectionHeading number="04" label="Experiência profissional" title="Uma trajetória que também constrói habilidades." /><p className="max-w-sm text-sm leading-7 text-muted-foreground">Experiência em logística e competências transferíveis para tecnologia: organização, análise de informações, controle de processos, identificação de inconsistências e atenção aos detalhes.</p></div>
+    <div>{experiences.map((exp,index)=><article key={exp.company} className={`relative border-l border-border pb-10 pl-7 ${index===experiences.length-1?'pb-0':''}`}><div className="absolute -left-3 top-0 flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background"><Briefcase className="h-3 w-3 text-primary" /></div><p className="mb-3 text-xs font-medium text-muted-foreground">{exp.period}</p><h3 className="text-xl font-semibold">{exp.title}</h3><p className="mt-1 text-sm font-medium text-primary">{exp.company}</p><p className="mt-4 text-sm leading-7 text-muted-foreground">{exp.description}</p><p className="mt-3 text-sm leading-7 text-muted-foreground">{exp.skills}</p></article>)}</div>
+  </div>
+</section>;
 export default ExperienceSection;
