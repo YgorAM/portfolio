@@ -65,8 +65,8 @@ const ContactSection = () => {
     {
       icon: Phone,
       label: "Telefone",
-      value: "(11) 99896-6240",
-      link: "tel:+5511998966240"
+      value: "(11) 98966-0240",
+      link: "tel:+5511989660240"
     },
     {
       icon: MapPin,
