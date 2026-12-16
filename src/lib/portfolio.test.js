@@ -16,7 +16,7 @@ describe('Informações verificadas do portfólio', () => {
     expect(experiences[0].description).toBe('Reduzi divergências de estoque, elevando a integridade do inventário a 98% no fim de 2024.');
   });
   test('Usa os repositórios específicos fornecidos para os dois projetos', () => {
-    expect(projects.map(project => project.github)).toEqual(['https://github.com/YgorAM/vectorverse-lab','https://github.com/YgorAM/banco-A3']);
+    expect(projects.map(project => project.github)).toEqual(['https://github.com/YgorAM/Matrix-Academy.','https://github.com/YgorAM/banco-A3']);
     expect(projects[0].application).toBe('https://matrixacademy.vercel.app/');
     expect(projects[1].application).toBeUndefined();
   });

@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Code2 } from 'lucide-react';
-import profilePhoto from '@/assets/ygor-profile.jpg.asset.json';
+import profilePhoto from '@/assets/foto-ygor.jpg';
 
 const Hero = () => (
   <section id="inicio" className="relative border-b border-border pt-36 pb-12 sm:pt-44 sm:pb-14">
@@ -17,8 +17,8 @@ const Hero = () => (
             <Button asChild variant="outline" size="lg"><a href="https://www.linkedin.com/in/ygor-amaral30" target="_blank" rel="noopener noreferrer"><Linkedin /> LinkedIn <ArrowUpRight /></a></Button>
           </div>
         </div>
-        <div className="mx-auto w-full max-w-[280px] sm:max-w-[340px] lg:max-w-none">
-          <img src={profilePhoto.url} alt="Ygor Amaral" className="aspect-square w-full rounded-lg border border-border object-cover object-center" loading="eager" />
+        <div className="mx-auto w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[400px]">
+          <img src={profilePhoto} alt="Ygor Amaral" className="aspect-square w-full rounded-lg border border-border object-cover object-center" loading="eager" />
         </div>
       </div>
       <div className="mt-14 flex flex-col justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:mt-16 sm:flex-row">

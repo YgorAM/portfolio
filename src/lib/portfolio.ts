@@ -1,5 +1,5 @@
 export const projects = [
-  { title: 'Matrix Academy', description: 'Plataforma educacional interativa voltada ao aprendizado de álgebra linear, com conteúdos sobre vetores e matrizes, exercícios, ferramentas e visualizações matemáticas.', technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'], github: 'https://github.com/YgorAM/vectorverse-lab', application: 'https://matrixacademy.vercel.app/' },
+  { title: 'Matrix Academy', description: 'Plataforma educacional interativa voltada ao aprendizado de álgebra linear, com conteúdos sobre vetores e matrizes, exercícios, ferramentas e visualizações matemáticas.', technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'], github: 'https://github.com/YgorAM/Matrix-Academy.', application: 'https://matrixacademy.vercel.app/' },
   { title: 'Sistema Bancário', description: 'Aplicação desktop desenvolvida academicamente para simular operações bancárias, incluindo cadastro de usuários, consulta de saldo, depósitos e transferências, com integração a banco de dados.', technologies: ['Java', 'Java Swing', 'MySQL', 'JDBC'], github: 'https://github.com/YgorAM/banco-A3' },
 ];
 export const experiences = [
