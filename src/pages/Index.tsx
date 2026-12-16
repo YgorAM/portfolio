@@ -4,6 +4,7 @@ import TechSection from '@/components/sections/TechSection';
 import ProjectsSection from '@/components/sections/ProjectsSection';
 import AboutSection from '@/components/sections/AboutSection';
 import ExperienceSection from '@/components/sections/ExperienceSection';
+import EducationSection from '@/components/sections/EducationSection';
 import Footer from '@/components/Footer';
-const Index = () => <div className="min-h-screen bg-background"><Navigation /><main id="conteudo"><Hero /><AboutSection /><TechSection /><ProjectsSection /><ExperienceSection /></main><Footer /></div>;
+const Index = () => <div className="min-h-screen bg-background"><Navigation /><main id="conteudo"><Hero /><AboutSection /><TechSection /><ProjectsSection /><ExperienceSection /><EducationSection /></main><Footer /></div>;
 export default Index;

@@ -3,7 +3,7 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ThemeToggle from './ThemeToggle';
 
-const sections = [{id:'inicio',label:'Início'}, {id:'sobre',label:'Sobre'}, {id:'tecnologias',label:'Tecnologias'}, {id:'projetos',label:'Projetos'}, {id:'experiencia',label:'Experiência'}];
+const sections = [{id:'inicio',label:'Início'}, {id:'sobre',label:'Sobre'}, {id:'tecnologias',label:'Tecnologias'}, {id:'projetos',label:'Projetos'}, {id:'experiencia',label:'Experiência'}, {id:'formacao',label:'Formação'}];
 const Navigation = () => {
   const [open,setOpen] = useState(false);
   const [active,setActive] = useState('inicio');
